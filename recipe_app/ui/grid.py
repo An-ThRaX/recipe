@@ -3,7 +3,7 @@ from ui.elements.recipe_card import RecipeCard
 
 
 def build_recipe_grid(recipes) -> ft.Column:
-    rows = []
+    rows: list[ft.Control] = []
     # slice 3 recipes per row
     for i in range(0, len(recipes), 3):
         row = ft.Row(

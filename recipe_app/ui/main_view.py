@@ -1,7 +1,8 @@
 import flet as ft
 from ui.elements.add_recipe_btn import AddRecipeButton
 from ui.elements.build_catalogue_container import build_catalogue
-from ui.elements.build_recipes_container import build_recipes_container
+from ui.elements.build_recipes_container import (build_recipes_container,
+                                                 build_recipes_list)
 from ui.theme import MainTheme
 
 
@@ -16,7 +17,7 @@ def main_view(page: ft.Page):
 
     # Reload the UI on changes
     def refresh_recipes():
-        recipes_container.content = build_recipes_container().content
+        recipes_container.content = build_recipes_list()
         catalogue.controls = build_catalogue().controls
 
         page.update()
@@ -28,9 +29,10 @@ def main_view(page: ft.Page):
                 catalogue,
             ],
             spacing=20,
-            width=250,
+            alignment=ft.MainAxisAlignment.CENTER,
         ),
-        padding=10
+        padding=10,
+        expand=1,
     )
 
     # Main layout: horizontal
@@ -40,13 +42,13 @@ def main_view(page: ft.Page):
             side_bar,
             # the rest of the screen, with the cards
             ft.Container(
-                width=20,
-                bgcolor=ft.Colors.WHITE,
-                height=page.height
+                width=4,
+                bgcolor=ft.Colors.RED,
             ),
             recipes_container,
         ],
         expand=True,
+        vertical_alignment=ft.CrossAxisAlignment.STRETCH,
     )
 
     page.add(layout)

@@ -13,5 +13,7 @@ class AddRecipeButton(ft.Button):
             on_click=self._handle_click
         )
 
+        self.on_added_callback = on_added_callback
+
     def _handle_click(self, e):
         open_add_recipe_modal(self.page, self.on_added_callback)

@@ -1,5 +1,6 @@
-from invoke import task
 import sys
+
+from invoke import task
 
 is_linux = sys.platform == 'linux'
 

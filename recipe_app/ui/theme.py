@@ -7,12 +7,11 @@ class MainTheme():
         # can be easily changed at this level
         # base theme data
         self.title = "Retetar"
-        self.scroll = 'adaptive'
         self.horizontal_alignment = ft.CrossAxisAlignment.START
         self.vertical_alignment = ft.MainAxisAlignment.START
 
     def apply_theme(self, page: ft.Page):
         page.title = self.title
-        page.scroll = self.scroll
         page.horizontal_alignment = self.horizontal_alignment
         page.vertical_alignment = self.vertical_alignment
+        page.window.full_screen = True

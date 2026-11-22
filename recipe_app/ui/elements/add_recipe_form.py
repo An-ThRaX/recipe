@@ -31,9 +31,9 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
 
     # instantiate the modal
     modal = ft.AlertDialog(modal=True)
-    # internal state to switch view of the form in case of cancelin with
+    # internal state to switch view of the form in case of canceling with
     # fields filled in
-    modal.confirming = False
+    confirming = False
 
     def build_form():
         # construc the recipe adding form
@@ -67,7 +67,8 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
         ]
 
     def restore_form():
-        modal.confirming = False
+        nonlocal confirming
+        confirming = False
         build_form()
         page.update()
 
@@ -75,6 +76,7 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
         page.pop_dialog()
 
     def close_modal():
+        nonlocal confirming
         # If form is empty, just close
         if not any([
             title_input.value.strip(),
@@ -86,24 +88,28 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
             return
 
         # do nothing if confirmation is already ON
-        if modal.confirming:
+        if confirming:
             return
 
-        modal.confirming = True
+        confirming = True
         # Otherwise, ask for confirmation
         build_confirmation()
         page.update()
 
     def submit_recipe(e):
         has_error = False
+        local_title = title_input.value.strip()
+        local_category = category_input.value.strip()
+        local_ingredients = ingredients_input.value.strip()
+        local_instructions = instructions_input.value.strip()
 
-        if not title_input.value:
+        if not local_title:
             title_input.error = 'Required field. Please fill.'
             has_error = True
         else:
-            title_input.error_text = None
+            title_input.error = None
 
-        if not category_input.value:
+        if not local_category:
             category_input.error = 'Required field. Please fill.'
             has_error = True
         else:
@@ -116,21 +122,21 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
         with Session(engine) as session:
             # Check if category exists
             category = session.exec(
-                select(Category).where(Category.title == category_input.value)
+                select(Category).where(Category.title == local_category)
             ).first()
 
             if not category:
-                category = Category(title=category_input.value)
+                category = Category(title=local_category)
                 session.add(category)
                 session.commit()
                 session.refresh(category)
 
             # Add recipe
             recipe = Recipe(
-                title=title_input.value,
+                title=local_title,
                 category=category,
-                ingredients=ingredients_input.value,
-                instructions=instructions_input.value
+                ingredients=local_ingredients,
+                instructions=local_instructions,
             )
             session.add(recipe)
             session.commit()

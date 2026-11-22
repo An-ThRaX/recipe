@@ -25,7 +25,10 @@ How we work on this project. Read this before starting a session.
 - Editing this file (`rules.md`) and other planning/notes docs when asked.
 
 **Communication style:**
-- Keep answers short and to the point.
+- Keep answers short and concise. Don't be verbose.
+- Give only the 1st and 2nd choice: the options most likely to fix the issue.
+- Debugging takes at most 3 steps. No endless chains of "let's check this, then that".
+- If not sure of an answer, don't give it. Ask for more context, or check the docs (online or in the installed package source) first.
 - Go into more detail only when it's really needed, or when asked.
 
 ## 3. Task workflow

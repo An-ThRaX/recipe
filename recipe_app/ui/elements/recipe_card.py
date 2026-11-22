@@ -19,7 +19,7 @@ class RecipeCard(ft.Card):
         )
         return _card_content
 
-    def card(self) -> None:
+    def card(self) -> ft.Card:
         # this here defines the aspect of each recipe card
         _card = ft.Card(
             width=300,

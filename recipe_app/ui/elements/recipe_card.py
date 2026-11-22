@@ -24,6 +24,6 @@ class RecipeCard(ft.Card):
         _card = ft.Card(
             width=300,
             content=self._card_content(self.recipe),
-            color='blue',
+            bgcolor='blue',
         )
         return _card

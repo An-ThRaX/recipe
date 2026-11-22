@@ -24,7 +24,7 @@ def main_view(page: ft.Page):
     side_bar = ft.Container(
         content=ft.Column(
             controls=[
-                AddRecipeButton(page, refresh_recipes),
+                AddRecipeButton(refresh_recipes),
                 catalogue,
             ],
             spacing=20,

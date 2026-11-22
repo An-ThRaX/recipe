@@ -3,13 +3,10 @@ import flet as ft
 from .add_recipe_form import open_add_recipe_modal
 
 
-class AddRecipeButton(ft.ElevatedButton):
-    def __init__(self, page: ft.Page, on_added_callback):
-        self.page = page
-        self.on_added_callback = on_added_callback
-
+class AddRecipeButton(ft.Button):
+    def __init__(self, on_added_callback):
         super().__init__(
-            text='New recipe',
+            content='New recipe',
             icon=ft.Icons.ADD_CIRCLE,
             width=150,
             height=40,

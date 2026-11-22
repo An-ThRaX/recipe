@@ -9,7 +9,7 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
     def validate_field(e):
         field = e.control
         if field.value.strip():
-            field.error_text = None
+            field.error = None
             page.update()
 
     title_input = ft.TextField(
@@ -49,7 +49,7 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
             tight=True
         )
         modal.actions = [
-            ft.ElevatedButton("Submit", on_click=submit_recipe),
+            ft.Button("Submit", on_click=submit_recipe),
             ft.TextButton("Cancel", on_click=lambda e: close_modal())
         ]
 
@@ -72,8 +72,7 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
         page.update()
 
     def close_and_reset():
-        modal.open = False
-        page.update()
+        page.pop_dialog()
 
     def close_modal():
         # If form is empty, just close
@@ -83,8 +82,7 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
             ingredients_input.value.strip(),
             instructions_input.value.strip()
         ]):
-            modal.open = False
-            page.update()
+            page.pop_dialog()
             return
 
         # do nothing if confirmation is already ON
@@ -100,16 +98,16 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
         has_error = False
 
         if not title_input.value:
-            title_input.error_text = 'Required field. Please fill.'
+            title_input.error = 'Required field. Please fill.'
             has_error = True
         else:
             title_input.error_text = None
 
         if not category_input.value:
-            category_input.error_text = 'Required field. Please fill.'
+            category_input.error = 'Required field. Please fill.'
             has_error = True
         else:
-            category_input.error_text = None
+            category_input.error = None
 
         if has_error:
             page.update()
@@ -141,8 +139,4 @@ def open_add_recipe_modal(page: ft.Page, on_added_callback):
 
     build_form()
 
-    if modal not in page.overlay:
-        page.overlay.append(modal)
-
-    modal.open = True
-    page.update()
+    page.show_dialog(modal)

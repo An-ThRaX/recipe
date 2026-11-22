@@ -8,13 +8,13 @@ package-mode = false
 
 [tool.poetry.dependencies]
 python = ">=3.12,<3.15"
-flet = "^0.28.3"
+flet = "1.0.0"
 sqlmodel = "^0.0.27"
 flake8 = "^7.3.0"
 mypy = "^1.18.2"
 isort = "^7.0.0"
 invoke = "^2.2.1"
-flet-desktop = "0.28.3"
+flet-desktop = "1.0.0"
 
 
 [tool.poetry.group.dev.dependencies]
@@ -26,3 +26,8 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.mypy]
 ignore_missing_imports = true
+exclude = ["^\\.venv/"]
+
+[[tool.mypy.overrides]]
+module = ["flet.*", "flet_desktop.*", "sqlalchemy.*", "pydantic.*"]
+follow_imports = "skip"

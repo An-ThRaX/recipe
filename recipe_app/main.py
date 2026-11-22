@@ -14,6 +14,4 @@ def main(page: ft.Page):
     main_view(page)
 
 
-ft.app(
-    target=main,
-    )
+ft.run(main)

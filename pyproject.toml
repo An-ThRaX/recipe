@@ -4,15 +4,17 @@ version = "0.1.0"
 description = "dummy description"
 authors = ["Your Name <you@example.com>"]
 readme = "README.md"
+package-mode = false
 
 [tool.poetry.dependencies]
-python = "3.12.3"
+python = ">=3.12,<3.15"
 flet = "^0.28.3"
 sqlmodel = "^0.0.27"
 flake8 = "^7.3.0"
 mypy = "^1.18.2"
 isort = "^7.0.0"
 invoke = "^2.2.1"
+flet-desktop = "0.28.3"
 
 
 [tool.poetry.group.dev.dependencies]

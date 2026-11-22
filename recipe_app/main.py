@@ -16,5 +16,4 @@ def main(page: ft.Page):
 
 ft.app(
     target=main,
-    host='0.0.0.0',
     )

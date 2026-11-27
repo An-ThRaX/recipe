@@ -65,9 +65,17 @@ When Ciprian is stuck, Claude climbs one rung at a time and goes higher only if 
 Status: `[ ]` todo · `[~]` in progress · `[x]` done
 
 ### Phase 0: Foundations & cleanup
-- 1 [ ] Stop tracking `recipes.db` in git (`git rm --cached`) and understand why `.gitignore` didn't catch it
-- 2 [x] Fix `fetch_all_recipes` returning ingredients as `description`: the card shows only the title (and later an image), so drop `description` from the service and the card (in progress: `r.description` does not exist on `Recipe`)
-- 3 [ ] Move recipe/category creation out of `add_recipe_form.py` into `services/`
+- 1 [x] Stop tracking `recipes.db` in git (`git rm --cached`) and understand why `.gitignore` didn't catch it
+- 1b [ ] Dev `invoke` task that generates a filler `recipes.db` from a seed (only `--count`, the seed is hard-coded): title 2-3 words, ingredients and instructions 30-70 words, words from `lorem_ipsum.py`, categories = 3/4 of the recipe count (may stay empty), one `random.Random(seed)` for everything, written to the app-data folder (depends on the "DB in app-data folder" task), asks a yes/no question before overwriting an existing DB
+- 2 [x] Fix `fetch_all_recipes` returning ingredients as `description`: the card shows only the title (and later an image), so drop `description` from the service and the card
+- 3 [ ] Move recipe/category creation out of `add_recipe_form.py` into `services/` (the UI must never open a `Session`, see section 5). Today `add_recipe` and `add_category` in `services/` are dead code and the form duplicates their logic. Split into small steps:
+  - 3a [ ] Design the service API on paper first: the form has a category *name*, not an id. Decide the signature of `add_recipe` (name or id?) and whether `categories.py` gets a find-or-create function. Done when: you can say in one sentence who is responsible for "create the category if missing".
+  - 3b [ ] Fix `add_category`: `return session.get` returns a method, not data, and sits outside the `with`. Decide what it should return (the id? the title?) and fix the `-> None` hint to match. Learn: detached objects after a session closes.
+  - 3c [ ] Implement find-or-create for categories in `services/categories.py`. Done when: calling it twice with the same title gives one row.
+  - 3d [ ] Make `add_recipe` in `services/recipes.py` use it, in one session/commit if possible (learn why: if the recipe insert fails, should the new category stay?).
+  - 3e [ ] Slim `submit_recipe` down to UI work only: validate, call the service, close the dialog, run the callback.
+  - 3f [ ] Remove the DB imports (`engine`, `Category`, `Recipe`, `Session`, `select`) from `add_recipe_form.py`. Done when: nothing under `ui/` imports from `db`.
+  - 3g [ ] Manual test in the app: new recipe with a new category, with an existing category, with an empty required field. Then `poetry run invoke lint`.
 - 4 [x] Fix the `weight='blod'` typo and see how the Flet `FontWeight` enum works (typo gone, strings 'bold' used; enum not adopted yet)
 - 5 [ ] Clean up `RecipeCard` (it subclasses `ft.Card` but builds a second Card) and learn what custom controls look like in Flet
 - 6 [ ] Store the DB in the user's app-data folder (`FLET_APP_STORAGE_DATA`), not the current working directory

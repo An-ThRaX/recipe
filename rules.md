@@ -66,15 +66,15 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done
 
 ### Phase 0: Foundations & cleanup
 - 1 [ ] Stop tracking `recipes.db` in git (`git rm --cached`) and understand why `.gitignore` didn't catch it
-- 2 [~] Fix `fetch_all_recipes` returning ingredients as `description`: the card shows only the title (and later an image), so drop `description` from the service and the card (in progress: `r.description` does not exist on `Recipe`)
+- 2 [x] Fix `fetch_all_recipes` returning ingredients as `description`: the card shows only the title (and later an image), so drop `description` from the service and the card (in progress: `r.description` does not exist on `Recipe`)
 - 3 [ ] Move recipe/category creation out of `add_recipe_form.py` into `services/`
-- 4 [~] Fix the `weight='blod'` typo and see how the Flet `FontWeight` enum works (typo gone, strings 'bold' used; enum not adopted yet)
+- 4 [x] Fix the `weight='blod'` typo and see how the Flet `FontWeight` enum works (typo gone, strings 'bold' used; enum not adopted yet)
 - 5 [ ] Clean up `RecipeCard` (it subclasses `ft.Card` but builds a second Card) and learn what custom controls look like in Flet
 - 6 [ ] Store the DB in the user's app-data folder (`FLET_APP_STORAGE_DATA`), not the current working directory
 - 7 [ ] Switch to package imports (`recipe_app.db`) so the app runs from any directory
 - 8 [ ] Call `init_db()` once at startup, not when `db/__init__.py` is imported
 - 9 [ ] Move `flake8`, `mypy`, `isort` and `invoke` to the dev group; relax the pin to `python = "^3.12"`
-- 10 [~] Decide on the Flet 1.0 migration (check its status and breaking changes) and do it while the codebase is small
+- 10 [x] Decide on the Flet 1.0 migration (check its status and breaking changes) and do it while the codebase is small
 - 11 [ ] Switch packaging from PyInstaller to `flet build` (remove `main.spec` / `recipe_app.spec` once it works)
 
 ### Phase 1: Navigation

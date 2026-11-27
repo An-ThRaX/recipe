@@ -12,7 +12,7 @@ class RecipeCard(ft.Card):
             padding=10,
             content=ft.Column(
                 [
-                    ft.Text(recipe["title"], size=18, weight="bold"),
+                    ft.Text(recipe["title"], size=18, weight=ft.FontWeight.BOLD),
                 ]
             ),
         )
@@ -23,6 +23,6 @@ class RecipeCard(ft.Card):
         _card = ft.Card(
             width=300,
             content=self._card_content(self.recipe),
-            bgcolor='blue',
+            bgcolor=ft.Colors.BLUE,
         )
         return _card

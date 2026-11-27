@@ -23,7 +23,7 @@ def add_recipe(
         session.commit()
 
 
-def fetch_all_recipes():
+def fetch_all_recipes() -> list[dict[str, str]]:
     with Session(engine) as session:
         recipes = session.exec(
             select(Recipe)
@@ -31,7 +31,6 @@ def fetch_all_recipes():
         return [
             {
                 'title': r.title,
-                'description': r.ingredients,
             }
             for r in recipes
         ]

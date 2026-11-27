@@ -6,14 +6,13 @@ class RecipeCard(ft.Card):
         self.recipe = recipe
         super().__init__()
 
-    def _card_content(self, recipe):
+    def _card_content(self, recipe) -> ft.Container:
         # this here defines the contents of each recipe card
         _card_content = ft.Container(
             padding=10,
             content=ft.Column(
                 [
                     ft.Text(recipe["title"], size=18, weight="bold"),
-                    ft.Text(recipe["description"], size=12),
                 ]
             ),
         )

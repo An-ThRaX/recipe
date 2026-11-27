@@ -65,50 +65,51 @@ When Ciprian is stuck, Claude climbs one rung at a time and goes higher only if 
 Status: `[ ]` todo · `[~]` in progress · `[x]` done
 
 ### Phase 0: Foundations & cleanup
-- [ ] Stop tracking `recipes.db` in git (`git rm --cached`) and understand why `.gitignore` didn't catch it
-- [ ] Fix `fetch_all_recipes` returning ingredients as `description`
-- [ ] Move recipe/category creation out of `add_recipe_form.py` into `services/`
-- [ ] Fix the `weight='blod'` typo and see how the Flet `FontWeight` enum works
-- [ ] Clean up `RecipeCard` (it subclasses `ft.Card` but builds a second Card) and learn what custom controls look like in Flet
-- [ ] Store the DB in the user's app-data folder (`FLET_APP_STORAGE_DATA`), not the current working directory
-- [ ] Switch to package imports (`recipe_app.db`) so the app runs from any directory
-- [ ] Call `init_db()` once at startup, not when `db/__init__.py` is imported
-- [ ] Move `flake8`, `mypy`, `isort` and `invoke` to the dev group; relax the pin to `python = "^3.12"`
-- [ ] Decide on the Flet 1.0 migration (check its status and breaking changes) and do it while the codebase is small
-- [ ] Switch packaging from PyInstaller to `flet build` (remove `main.spec` / `recipe_app.spec` once it works)
+- 1 [ ] Stop tracking `recipes.db` in git (`git rm --cached`) and understand why `.gitignore` didn't catch it
+- 2 [~] Fix `fetch_all_recipes` returning ingredients as `description`: the card shows only the title (and later an image), so drop `description` from the service and the card (in progress: `r.description` does not exist on `Recipe`)
+- 3 [ ] Move recipe/category creation out of `add_recipe_form.py` into `services/`
+- 4 [~] Fix the `weight='blod'` typo and see how the Flet `FontWeight` enum works (typo gone, strings 'bold' used; enum not adopted yet)
+- 5 [ ] Clean up `RecipeCard` (it subclasses `ft.Card` but builds a second Card) and learn what custom controls look like in Flet
+- 6 [ ] Store the DB in the user's app-data folder (`FLET_APP_STORAGE_DATA`), not the current working directory
+- 7 [ ] Switch to package imports (`recipe_app.db`) so the app runs from any directory
+- 8 [ ] Call `init_db()` once at startup, not when `db/__init__.py` is imported
+- 9 [ ] Move `flake8`, `mypy`, `isort` and `invoke` to the dev group; relax the pin to `python = "^3.12"`
+- 10 [~] Decide on the Flet 1.0 migration (check its status and breaking changes) and do it while the codebase is small
+- 11 [ ] Switch packaging from PyInstaller to `flet build` (remove `main.spec` / `recipe_app.spec` once it works)
 
 ### Phase 1: Navigation
-- [ ] Clickable categories that filter the recipe grid
-- [ ] Home button that resets to all recipes / the landing view
-- [ ] Recipe detail screen: title on top, ingredients on the left, instructions on the center and right, separated by thin dividers
-- [ ] Learn Flet routing/views (`page.route`, `page.views`) versus swapping content
+- 1 [ ] Clickable categories that filter the recipe grid
+- 2 [ ] Home button that resets to all recipes / the landing view
+- 3 [ ] Recipe detail screen: title on top, ingredients on the left, instructions on the center and right, separated by thin dividers
+- 4 [ ] Learn Flet routing/views (`page.route`, `page.views`) versus swapping content
 
 ### Phase 1.5: Schema migrations
-- [ ] Add Alembic (or a simple schema-version table) before any real recipes are entered
+- 1 [ ] Add Alembic (or a simple schema-version table) before any real recipes are entered
 
 ### Phase 2: Full CRUD
-- [ ] Delete a recipe, with a confirmation dialog
-- [ ] Edit an existing recipe (reuse the add form)
-- [ ] Favorites (model field, toggle on the detail screen, "Favorites" category)
-- [ ] Store ingredients and instructions as lists (data model decision: JSON column vs. separate tables)
+- 1 [ ] Delete a recipe, with a confirmation dialog
+- 2 [ ] Edit an existing recipe (reuse the add form)
+- 3 [ ] Favorites (model field, toggle on the detail screen, "Favorites" category)
+- 4 [ ] Store ingredients and instructions as lists (data model decision: JSON column vs. separate tables)
 
 ### Phase 3: Layout & polish
-- [ ] Grid sizing: 3 cards per row, about 3.5 rows visible, scrolling inside the content area
-- [ ] Landing screen: latest viewed recipes, favorites or a themed background
-- [ ] Theme refinements (colors, light/dark)
+- 1 [ ] Grid sizing: 3 cards per row, about 3.5 rows visible, scrolling inside the content area
+- 2 [ ] Landing screen: latest viewed recipes, favorites or a themed background
+- 3 [ ] Theme refinements (colors, light/dark)
 
 ### Phase 4: Images
-- [ ] Pick an image in the add/edit form (`FilePicker`)
-- [ ] Resize and store images (decide where: file folder vs. DB)
-- [ ] Image gallery at the bottom of the detail screen, with click to enlarge
+- 1 [ ] Pick an image in the add/edit form (`FilePicker`)
+- 2 [ ] Resize and store images (decide where: file folder vs. DB)
+- 3 [ ] Show the recipe image on the card in the grid, with a placeholder when the recipe has none
+- 4 [ ] Image gallery at the bottom of the detail screen, with click to enlarge
 
 ### Phase 5: Data features
-- [ ] Search by title or ingredient
-- [ ] Export and import recipes as files (JSON)
+- 1 [ ] Search by title or ingredient
+- 2 [ ] Export and import recipes as files (JSON)
 
 ### Phase 6: Input magic (stretch goals)
-- [ ] Speech to text for recipe entry (try OS dictation first: Win+H, the iPad keyboard mic)
-- [ ] Handwriting (photo) to text (optional and online-only, kept behind its own service)
+- 1 [ ] Speech to text for recipe entry (try OS dictation first: Win+H, the iPad keyboard mic)
+- 2 [ ] Handwriting (photo) to text (optional and online-only, kept behind its own service)
 
 ## 7. Session start checklist
 - Pull the latest changes, then `poetry install`.

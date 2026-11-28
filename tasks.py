@@ -10,7 +10,10 @@ def run(c):
     """
     Run the app in web mode - hot reload enabled
     """
-    c.run("flet run recipe_app/main.py -r", pty=is_linux)
+    c.run(
+        "flet run recipe_app/main.py -r --ignore-dirs .flet",
+        pty=is_linux,
+    )
 
 
 @task

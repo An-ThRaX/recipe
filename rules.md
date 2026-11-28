@@ -78,7 +78,7 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done
   - 3g [ ] Manual test in the app: new recipe with a new category, with an existing category, with an empty required field. Then `poetry run invoke lint`.
 - 4 [x] Fix the `weight='blod'` typo and see how the Flet `FontWeight` enum works (typo gone, strings 'bold' used; enum not adopted yet)
 - 5 [ ] Clean up `RecipeCard` (it subclasses `ft.Card` but builds a second Card) and learn what custom controls look like in Flet
-- 6 [ ] Store the DB in the user's app-data folder (`FLET_APP_STORAGE_DATA`), not the current working directory
+- 6 [x] Store the DB in the user's app-data folder (`FLET_APP_STORAGE_DATA`), not the current working directory. Decision: when the env var is missing, fall back to `recipe_app/.flet/storage/data` (the folder `flet run` uses), so the app, direct runs and the seed script share one DB
 - 7 [ ] Switch to package imports (`recipe_app.db`) so the app runs from any directory
 - 8 [ ] Call `init_db()` once at startup, not when `db/__init__.py` is imported
 - 9 [ ] Move `flake8`, `mypy`, `isort` and `invoke` to the dev group; relax the pin to `python = "^3.12"`

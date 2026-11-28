@@ -66,7 +66,7 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done
 
 ### Phase 0: Foundations & cleanup
 - 1 [x] Stop tracking `recipes.db` in git (`git rm --cached`) and understand why `.gitignore` didn't catch it
-- 1b [ ] Dev `invoke` task that generates a filler `recipes.db` from a seed (only `--count`, the seed is hard-coded): title 2-3 words, ingredients and instructions 30-70 words, words from `lorem_ipsum.py`, categories = 3/4 of the recipe count (may stay empty), one `random.Random(seed)` for everything, written to the app-data folder (depends on the "DB in app-data folder" task), asks a yes/no question before overwriting an existing DB
+- 1b [ ] Dev `invoke` task that generates a filler `recipes.db` from a seed (only `--count`, the seed is hard-coded): title 2-3 words, ingredients and instructions 30-70 words, words from `lorem_ipsum.py`, categories = 3/4 of the recipe count (may stay empty), one `random.Random(seed)` for everything, written to the app-data folder (depends on the "DB in app-data folder" task), asks a yes/no question before overwriting an existing DB. Depends on 3b (`add_category` must return the id). Open question: category titles are unique but `lorem_ipsum.py` has only 64 distinct words, so decide how to guarantee unique titles for 3/4 x N categories
 - 2 [x] Fix `fetch_all_recipes` returning ingredients as `description`: the card shows only the title (and later an image), so drop `description` from the service and the card
 - 3 [ ] Move recipe/category creation out of `add_recipe_form.py` into `services/` (the UI must never open a `Session`, see section 5). Today `add_recipe` and `add_category` in `services/` are dead code and the form duplicates their logic. Split into small steps:
   - 3a [ ] Design the service API on paper first: the form has a category *name*, not an id. Decide the signature of `add_recipe` (name or id?) and whether `categories.py` gets a find-or-create function. Done when: you can say in one sentence who is responsible for "create the category if missing".
@@ -83,7 +83,7 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done
 - 8 [ ] Call `init_db()` once at startup, not when `db/__init__.py` is imported
 - 9 [ ] Move `flake8`, `mypy`, `isort` and `invoke` to the dev group; relax the pin to `python = "^3.12"`
 - 10 [x] Decide on the Flet 1.0 migration (check its status and breaking changes) and do it while the codebase is small
-- 11 [ ] Switch packaging from PyInstaller to `flet build` (remove `main.spec` / `recipe_app.spec` once it works)
+- 11 [ ] Switch packaging from PyInstaller to `flet build` (remove `main.spec` / `recipe_app.spec` once it works). Why: `recipe_app.spec` still bundles the dead root `recipes.db`, and in a PyInstaller bundle the DB fallback path points into a temp folder (data lost on every launch)
 
 ### Phase 1: Navigation
 - 1 [ ] Clickable categories that filter the recipe grid

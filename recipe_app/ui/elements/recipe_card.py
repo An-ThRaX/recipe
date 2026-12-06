@@ -1,5 +1,7 @@
 import flet as ft
 
+from ui.formatting import display_title
+
 
 class RecipeCard(ft.Card):
     def __init__(self, recipe):
@@ -12,7 +14,11 @@ class RecipeCard(ft.Card):
             padding=10,
             content=ft.Column(
                 [
-                    ft.Text(recipe["title"], size=18, weight=ft.FontWeight.BOLD),
+                    ft.Text(
+                        display_title(recipe["title"]),
+                        size=18,
+                        weight=ft.FontWeight.BOLD,
+                    ),
                 ]
             ),
         )
